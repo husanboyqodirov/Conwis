@@ -16,7 +16,7 @@ theme.
 
 ## Requirements
 
-- Android 6.0 (API 23) or newer
+- Android 7.0 (API 24) or newer
 - A speech recognizer (usually the Google app) and a text-to-speech engine on the device
 
 ## Building
