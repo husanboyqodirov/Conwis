@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_speak">Gapirish</string>
+    <string name="tab_listen">Tinglash</string>
+    <string name="tab_practice">Mashq</string>
+    <string name="title_tts">Matndan nutqqa</string>
+    <string name="title_stt">Nutqdan matnga</string>
+    <string name="title_practice">Talaffuz mashqi</string>
+    <string name="action_settings">Sozlamalar</string>
+    <string name="action_feedback">Fikr yuborish</string>
+    <string name="action_update">Yangilanishni tekshirish</string>
+    <string name="action_about">Dastur haqida</string>
+    <string name="action_results">Natijalar</string>
+
+    <string name="tts_intro">Aytmoqchi boʻlgan gapingizni yozing, soʻng «Gapirish» tugmasini bosing.</string>
+    <string name="tts_hint">Nima demoqchisiz?</string>
+    <string name="tts_speak">Gapirish</string>
+    <string name="tts_stop">Toʻxtatish</string>
+    <string name="tts_rate">Nutq tezligi</string>
+    <string name="tts_empty">Avval aytiladigan matnni yozing.</string>
+    <string name="tts_not_ready">Nutq dvigateli ishga tushmoqda…</string>
+    <string name="tts_lang_missing">Bu qurilmada %1$s ovozi oʻrnatilmagan.</string>
+    <string name="tts_install_voice">Oʻrnatish</string>
+    <string name="tts_init_failed">Bu qurilmada matnni nutqqa oʻgirish imkoniyati yoʻq.</string>
+
+    <string name="stt_intro">Mikrofon tugmasini bosing va suhbatdoshingiz gapirsin. Uning soʻzlari shu yerda chiqadi.</string>
+    <string name="stt_hint">Tanilgan nutq shu yerda chiqadi</string>
+    <string name="stt_listen">Gapirish uchun bosing</string>
+    <string name="stt_copy">Nusxalash</string>
+    <string name="stt_clear">Tozalash</string>
+    <string name="stt_share">Ulashish</string>
+    <string name="stt_copied">Buferga nusxalandi</string>
+    <string name="stt_not_supported">Bu qurilmada nutqni tanish imkoniyati yoʻq. Google ilovasini oʻrnating yoki yoqing va qayta urinib koʻring.</string>
+    <string name="stt_nothing_heard">Eshitilmadi. Qayta urinib koʻring.</string>
+    <string name="speech_prompt">Gapiring…</string>
+    <string name="share_title">Matnni ulashish</string>
+
+    <string name="practice_hear">Eshitish</string>
+    <string name="practice_pronounce">Talaffuz qilish</string>
+    <string name="practice_retry">Qayta urinish</string>
+    <string name="practice_next">Keyingi soʻz</string>
+    <string name="practice_skip">Oʻtkazib yuborish</string>
+    <string name="practice_correct">Barakalla!</string>
+    <string name="practice_wrong">«%1$s» deb eshitildi. Qayta urinib koʻring.</string>
+    <string name="practice_score">Soʻzlar: %1$d · Toʻgʻri: %2$d · Urinishlar: %3$d</string>
+    <string name="practice_skip_title">Bu soʻz oʻtkazib yuborilsinmi?</string>
+    <string name="practice_skip_message">Bu soʻzni hali talaffuz qilmadingiz. U xato deb hisoblanadi.</string>
+    <string name="practice_results_title">Natijalaringiz</string>
+    <string name="practice_results_message">Soʻzlar: %1$d\nToʻgʻri talaffuz: %2$d (%3$s)\nJami urinishlar: %4$d\nToʻgʻri urinishlar: %5$d (%6$s)\nXato urinishlar: %7$d (%8$s)</string>
+    <string name="practice_start_over">Boshidan boshlash</string>
+    <string name="practice_keep_going">Mashqni davom ettirish</string>
+    <string name="listening_animation_desc">Gapirishingiz kutilmoqda</string>
+    <string name="result_correct_desc">Toʻgʻri</string>
+    <string name="result_wrong_desc">Xato</string>
+
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Bekor qilish</string>
+    <string name="open_link_failed">Bu havolani ochadigan ilova topilmadi.</string>
+
+    <string name="settings_info">ConWis qurilmangizdagi nutq sintezi va nutqni tanish vositalaridan foydalanadi. Gapirish va tinglash uchun tilni tanlang.</string>
+    <string name="settings_language">Til</string>
+    <string name="lang_english">Ingliz tili (AQSH)</string>
+    <string name="lang_korean">Koreys tili</string>
+    <string name="settings_saved">Endi gapirish va tinglash uchun %1$s ishlatiladi.</string>
+
+    <string name="feedback_title">Fikr yuborish</string>
+    <string name="feedback_instruction">Savol, taklif yoki muammo boʻlsa, bizga xabar yuboring. Javob olishni istasangiz, emailingizni yozing. U faqat sizga javob berish uchun ishlatiladi.</string>
+    <string name="feedback_name">Ismingiz</string>
+    <string name="feedback_email">Email (ixtiyoriy)</string>
+    <string name="feedback_message">Xabaringiz</string>
+    <string name="feedback_rating">Ilovani baholang</string>
+    <string name="feedback_send">Yuborish</string>
+    <string name="feedback_error_name">Ismingizni kiriting.</string>
+    <string name="feedback_error_email">Toʻgʻri email manzilini kiriting.</string>
+    <string name="feedback_error_message">Xabar yozing.</string>
+    <string name="feedback_error_too_long">Juda uzun.</string>
+    <string name="feedback_sent">Rahmat! Xabaringiz yuborildi.</string>
+    <string name="feedback_failed">Xabar yuborilmadi. Internet aloqasini tekshirib, qayta urinib koʻring.</string>
+    <string name="feedback_wait">Keyingi xabarni bir daqiqadan soʻng yuboring.</string>
+
+    <string name="about_text">Eshitish yoki nutqida muammosi bor insonlar uchun yordamchi ilova.\n\nDasturchi: Husanboy Qodirov\n© 2021. Barcha huquqlar himoyalangan.</string>
+</resources>

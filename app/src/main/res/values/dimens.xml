@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="illustration_size">128dp</dimen>
+    <dimen name="big_button_height">64dp</dimen>
+    <dimen name="spoken_text_size">24sp</dimen>
+</resources>

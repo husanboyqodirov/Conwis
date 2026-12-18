@@ -1,0 +1,15 @@
+# Opens a pull request once a month when a library or GitHub Action has a new
+# version, so the project doesn't fall years behind again.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      gradle-dependencies:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

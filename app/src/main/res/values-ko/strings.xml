@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_speak">말하기</string>
+    <string name="tab_listen">듣기</string>
+    <string name="tab_practice">연습</string>
+    <string name="title_tts">텍스트 음성 변환</string>
+    <string name="title_stt">음성 텍스트 변환</string>
+    <string name="title_practice">발음 연습</string>
+    <string name="action_settings">설정</string>
+    <string name="action_feedback">의견 보내기</string>
+    <string name="action_update">업데이트 확인</string>
+    <string name="action_about">앱 정보</string>
+    <string name="action_results">결과</string>
+
+    <string name="tts_intro">하고 싶은 말을 입력한 뒤 말하기를 누르세요.</string>
+    <string name="tts_hint">무슨 말을 하고 싶으세요?</string>
+    <string name="tts_speak">말하기</string>
+    <string name="tts_stop">중지</string>
+    <string name="tts_rate">말하기 속도</string>
+    <string name="tts_empty">먼저 말할 내용을 입력하세요.</string>
+    <string name="tts_not_ready">음성 엔진을 준비하는 중입니다…</string>
+    <string name="tts_lang_missing">이 기기에 %1$s 음성이 설치되어 있지 않습니다.</string>
+    <string name="tts_install_voice">설치</string>
+    <string name="tts_init_failed">이 기기에서는 텍스트 음성 변환을 사용할 수 없습니다.</string>
+
+    <string name="stt_intro">마이크 버튼을 누르고 상대방이 말하게 하세요. 말한 내용이 여기에 표시됩니다.</string>
+    <string name="stt_hint">인식된 말이 여기에 표시됩니다</string>
+    <string name="stt_listen">눌러서 말하기</string>
+    <string name="stt_copy">복사</string>
+    <string name="stt_clear">지우기</string>
+    <string name="stt_share">공유</string>
+    <string name="stt_copied">클립보드에 복사했습니다</string>
+    <string name="stt_not_supported">이 기기에서는 음성 인식을 사용할 수 없습니다. Google 앱을 설치하거나 사용 설정한 뒤 다시 시도하세요.</string>
+    <string name="stt_nothing_heard">잘 듣지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="speech_prompt">지금 말하세요…</string>
+    <string name="share_title">텍스트 공유</string>
+
+    <string name="practice_hear">듣기</string>
+    <string name="practice_pronounce">발음하기</string>
+    <string name="practice_retry">다시 시도</string>
+    <string name="practice_next">다음 단어</string>
+    <string name="practice_skip">건너뛰기</string>
+    <string name="practice_correct">잘했어요!</string>
+    <string name="practice_wrong">“%1$s”(으)로 들렸어요. 다시 해 보세요.</string>
+    <string name="practice_score">단어: %1$d · 정답: %2$d · 시도: %3$d</string>
+    <string name="practice_skip_title">이 단어를 건너뛸까요?</string>
+    <string name="practice_skip_message">아직 이 단어를 발음하지 않았습니다. 틀린 것으로 계산됩니다.</string>
+    <string name="practice_results_title">연습 결과</string>
+    <string name="practice_results_message">단어: %1$d\n정확히 발음: %2$d (%3$s)\n전체 시도: %4$d\n성공한 시도: %5$d (%6$s)\n실패한 시도: %7$d (%8$s)</string>
+    <string name="practice_start_over">처음부터</string>
+    <string name="practice_keep_going">계속 연습하기</string>
+    <string name="listening_animation_desc">말하기를 기다리는 중</string>
+    <string name="result_correct_desc">정답</string>
+    <string name="result_wrong_desc">오답</string>
+
+    <string name="common_ok">확인</string>
+    <string name="common_cancel">취소</string>
+    <string name="open_link_failed">이 링크를 열 수 있는 앱이 없습니다.</string>
+
+    <string name="settings_info">ConWis는 기기의 음성 합성과 음성 인식 기능을 사용합니다. 말하기와 듣기에 사용할 언어를 선택하세요.</string>
+    <string name="settings_language">언어</string>
+    <string name="lang_english">영어(미국)</string>
+    <string name="lang_korean">한국어</string>
+    <string name="settings_saved">이제 말하기와 듣기에 %1$s을(를) 사용합니다.</string>
+
+    <string name="feedback_title">의견 보내기</string>
+    <string name="feedback_instruction">질문, 아이디어 또는 문제가 있으면 메시지를 보내 주세요. 답장을 원하시면 이메일을 남겨 주세요. 이메일은 답장에만 사용됩니다.</string>
+    <string name="feedback_name">이름</string>
+    <string name="feedback_email">이메일(선택)</string>
+    <string name="feedback_message">메시지</string>
+    <string name="feedback_rating">앱 평가</string>
+    <string name="feedback_send">보내기</string>
+    <string name="feedback_error_name">이름을 입력하세요.</string>
+    <string name="feedback_error_email">올바른 이메일 주소를 입력하세요.</string>
+    <string name="feedback_error_message">메시지를 입력하세요.</string>
+    <string name="feedback_error_too_long">너무 깁니다.</string>
+    <string name="feedback_sent">감사합니다! 메시지를 보냈습니다.</string>
+    <string name="feedback_failed">메시지를 보내지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.</string>
+    <string name="feedback_wait">1분 후에 다시 보내 주세요.</string>
+
+    <string name="about_text">청각 또는 언어 장애가 있는 분들을 위한 보조 앱입니다.\n\n개발자: Husanboy Qodirov\n© 2021. All rights reserved.</string>
+</resources>

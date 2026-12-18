@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the app settings file (language, speech speed) is backed up. Nothing
+     typed or heard in the app is ever stored on disk. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="myPref.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="myPref.xml" />
+    </device-transfer>
+</data-extraction-rules>

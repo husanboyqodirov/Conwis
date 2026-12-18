@@ -1,0 +1,22 @@
+{
+  "rules": {
+    // Nobody can read data through the client SDK. Read feedback in the
+    // Firebase console, which is not affected by these rules.
+    ".read": false,
+    ".write": false,
+    "messages": {
+      "$messageId": {
+        // Create only: a message can't be overwritten or deleted from the app.
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['id', 'name', 'email', 'xabar', 'rating', 'createdAt'])",
+        "id": { ".validate": "newData.isString() && newData.val() === $messageId" },
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+        "email": { ".validate": "newData.isString() && newData.val().length <= 100 && (newData.val() === '' || newData.val().matches(/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/))" },
+        "xabar": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000" },
+        "rating": { ".validate": "newData.isString() && newData.val().matches(/^[0-5]\\.0$/)" },
+        "createdAt": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

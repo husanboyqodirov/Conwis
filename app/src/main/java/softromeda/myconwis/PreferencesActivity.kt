@@ -1,60 +1,51 @@
 package softromeda.myconwis
 
-import android.app.Activity
-import android.content.Context
-import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Bundle
-import android.os.PersistableBundle
-import android.view.Menu
-import android.view.MenuInflater
-import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import kotlinx.android.synthetic.main.activity_preferences.*
-import softromeda.myconwis.R
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import com.google.android.material.snackbar.Snackbar
+import softromeda.myconwis.databinding.ActivityPreferencesBinding
 
-class PreferencesActivity: AppCompatActivity() {
+/** Lets people choose the language used for speaking and listening. */
+class PreferencesActivity : AppCompatActivity() {
 
-    val languagesToUse = arrayOf("English (US)", "Korean")
-    var checkedLangIndex = 0
-    lateinit var sharedPreferences: SharedPreferences
+    private lateinit var binding: ActivityPreferencesBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_preferences)
+        binding = ActivityPreferencesBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        setSupportActionBar(binding.toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
-        val sharedPreferences = this.getSharedPreferences("myPref", Context.MODE_PRIVATE)
-        var checkedLang = sharedPreferences.getString("PreferredLang", "")
-        val editor = sharedPreferences.edit()
-
-        if(checkedLang == "Korean") {
-            checkedKorean.isChecked = true
-        } else if (checkedLang == "English (US)") {
-            checkedEnglishUS.isChecked = true
+        val basePadding = binding.scroll.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(binding.scroll) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            view.updatePadding(left = bars.left, right = bars.right, bottom = basePadding + bars.bottom)
+            insets
         }
 
-        checkedEnglishUS.setOnClickListener{
-            checkedEnglishUS.toggle()
-            checkedKorean.toggle()
-        }
-        checkedKorean.setOnClickListener {
-            checkedKorean.toggle()
-            checkedEnglishUS.toggle()
-        }
-
-        btnSelectTTSLang.setOnClickListener{
-            if(checkedEnglishUS.isChecked) {
-                editor.putString("PreferredLang", languagesToUse[0])
-            } else {
-                editor.putString("PreferredLang", languagesToUse[1])
-
-            }
-            editor.apply()
-            Toast.makeText(this@PreferencesActivity,
-                "${sharedPreferences.getString("PreferredLang", "")}" +
-                        " is selected as default language!", Toast.LENGTH_LONG).show()
-
+        val prefs = AppPrefs(this)
+        binding.radioLanguage.check(
+            when (prefs.speechLanguage) {
+                SpeechLanguage.KOREAN -> R.id.radioKorean
+                SpeechLanguage.ENGLISH_US -> R.id.radioEnglish
+            },
+        )
+        binding.radioLanguage.setOnCheckedChangeListener { _, checkedId ->
+            val chosen = if (checkedId == R.id.radioKorean) SpeechLanguage.KOREAN else SpeechLanguage.ENGLISH_US
+            if (chosen == prefs.speechLanguage) return@setOnCheckedChangeListener
+            prefs.speechLanguage = chosen
+            Snackbar.make(
+                binding.root,
+                getString(R.string.settings_saved, getString(chosen.labelRes)),
+                Snackbar.LENGTH_SHORT,
+            ).show()
         }
     }
 }

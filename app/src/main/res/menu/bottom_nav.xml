@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_speak"
+        android:icon="@drawable/ic_tts"
+        android:title="@string/tab_speak" />
+    <item
+        android:id="@+id/nav_listen"
+        android:icon="@drawable/ic_stt"
+        android:title="@string/tab_listen" />
+    <item
+        android:id="@+id/nav_practice"
+        android:icon="@drawable/ic_pronunciation"
+        android:title="@string/tab_practice" />
+</menu>

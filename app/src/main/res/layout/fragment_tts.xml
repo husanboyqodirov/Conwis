@@ -1,48 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_centerInParent="true"
-    android:orientation="vertical">
-
-
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:id="@+id/layoutTTS"
-        android:gravity="center">
+        android:padding="@dimen/screen_padding">
 
         <ImageView
-            android:layout_width="200dp"
-            android:layout_height="300dp"
-            android:src="@drawable/tts_image"
-            android:layout_marginTop="-100dp"/>
+            android:layout_width="@dimen/illustration_size"
+            android:layout_height="@dimen/illustration_size"
+            android:layout_gravity="center_horizontal"
+            android:importantForAccessibility="no"
+            android:src="@drawable/tts_illustration" />
 
-        <EditText
-            android:id="@+id/edtText"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            android:hint="What you want to say..."
-            android:inputType="textMultiLine"
-            android:padding="20dp"
-            android:textSize="20sp"/>
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/tts_intro"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
 
-        <Button
-            android:id="@+id/btnSpeak"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/inputLayout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            android:background="@drawable/rounded_button"
-            android:padding="20dp"
-            android:text="Speak Out"
-            android:textSize="17sp"
-            android:textColor="@android:color/white"
-            android:textAllCaps="false"/>
+            android:layout_marginTop="16dp"
+            android:hint="@string/tts_hint"
+            app:endIconMode="clear_text">
 
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top|start"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="4"
+                android:textSize="@dimen/spoken_text_size" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/txtRateLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/tts_rate"
+            android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderRate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/tts_rate"
+            android:stepSize="0.25"
+            android:value="1.0"
+            android:valueFrom="0.5"
+            android:valueTo="2.0" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSpeak"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/big_button_height"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="2"
+                android:enabled="false"
+                android:text="@string/tts_speak"
+                android:textSize="18sp"
+                app:icon="@drawable/ic_speak_up"
+                app:iconGravity="textStart" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStop"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/big_button_height"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:text="@string/tts_stop"
+                app:icon="@drawable/ic_stop"
+                app:iconGravity="textStart" />
+        </LinearLayout>
     </LinearLayout>
-
-</RelativeLayout>
+</androidx.core.widget.NestedScrollView>

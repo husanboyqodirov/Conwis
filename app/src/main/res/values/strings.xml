@@ -1,22 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE resources [
-    <!ENTITY version "v1.0">]>
-
 <resources>
-    <string name="app_name">ConWis</string>
-    <string name="about_text">ConWis &version;\n\n
-        Assistive Application for people with hearing
-        and speaking disorders.\n\n
-        Developer: Husanboy Qodirov
-    </string>
-    <string name="dasturni_yangilash">Check for Update</string>
-    <string name="xabar_yo_llash">Contact Us</string>
-    <string name="dastur_haqida">About</string>
+    <string name="app_name" translatable="false">ConWis</string>
 
-    <string name="open">Open</string>
-    <string name="close">Close</string>
+    <!-- Navigation -->
+    <string name="tab_speak">Speak</string>
+    <string name="tab_listen">Listen</string>
+    <string name="tab_practice">Practice</string>
+    <string name="title_tts">Text to Speech</string>
+    <string name="title_stt">Speech to Text</string>
+    <string name="title_practice">Pronunciation Practice</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_feedback">Send feedback</string>
+    <string name="action_update">Check for updates</string>
+    <string name="action_about">About</string>
+    <string name="action_results">Results</string>
 
-    <string name="feedback_instruction">If you have any questions, recommendations or feedback about this application, please feel free to send us you message. Include your e-mail address. This will help us to reply your message.</string>
-    <string name="version">&version;</string>
-    <string name="settings_info">ConWis text to speech and speech recognition engines supports many languages. Here, you can select your preferred language.</string>
+    <!-- Text to speech -->
+    <string name="tts_intro">Type what you want to say, then tap Speak.</string>
+    <string name="tts_hint">What do you want to say?</string>
+    <string name="tts_speak">Speak</string>
+    <string name="tts_stop">Stop</string>
+    <string name="tts_rate">Speech speed</string>
+    <string name="tts_empty">Type something to speak first.</string>
+    <string name="tts_not_ready">The speech engine is still starting…</string>
+    <string name="tts_lang_missing">The %1$s voice isn\'t installed on this device.</string>
+    <string name="tts_install_voice">Install</string>
+    <string name="tts_init_failed">Text to speech isn\'t available on this device.</string>
+
+    <!-- Speech to text -->
+    <string name="stt_intro">Tap the microphone and let the other person speak. Their words appear here.</string>
+    <string name="stt_hint">Recognized speech appears here</string>
+    <string name="stt_listen">Tap to speak</string>
+    <string name="stt_copy">Copy</string>
+    <string name="stt_clear">Clear</string>
+    <string name="stt_share">Share</string>
+    <string name="stt_copied">Copied to clipboard</string>
+    <string name="stt_not_supported">Speech recognition isn\'t available on this device. Install or turn on the Google app and try again.</string>
+    <string name="stt_nothing_heard">Didn\'t catch that. Please try again.</string>
+    <string name="speech_prompt">Speak now…</string>
+    <string name="share_title">Share text</string>
+
+    <!-- Pronunciation practice -->
+    <string name="practice_hear">Listen</string>
+    <string name="practice_pronounce">Pronounce</string>
+    <string name="practice_retry">Try again</string>
+    <string name="practice_next">Next word</string>
+    <string name="practice_skip">Skip</string>
+    <string name="practice_correct">Well done!</string>
+    <string name="practice_wrong">I heard “%1$s”. Try again.</string>
+    <string name="practice_score">Words: %1$d · Correct: %2$d · Attempts: %3$d</string>
+    <string name="practice_skip_title">Skip this word?</string>
+    <string name="practice_skip_message">You haven\'t pronounced this word yet. It will count as missed.</string>
+    <string name="practice_results_title">Your results</string>
+    <string name="practice_results_message">Words: %1$d\nPronounced correctly: %2$d (%3$s)\nTotal attempts: %4$d\nCorrect attempts: %5$d (%6$s)\nWrong attempts: %7$d (%8$s)</string>
+    <string name="practice_start_over">Start over</string>
+    <string name="practice_keep_going">Keep practicing</string>
+    <string name="listening_animation_desc">Waiting for you to speak</string>
+    <string name="result_correct_desc">Correct</string>
+    <string name="result_wrong_desc">Incorrect</string>
+
+    <!-- Common -->
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="open_link_failed">No app was found to open this link.</string>
+
+    <!-- Settings -->
+    <string name="settings_info">ConWis uses your device\'s text-to-speech and speech recognition. Choose the language for speaking and listening.</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_english">English (US)</string>
+    <string name="lang_korean">Korean</string>
+    <string name="settings_saved">%1$s will be used for speaking and listening.</string>
+
+    <!-- Feedback -->
+    <string name="feedback_title">Send feedback</string>
+    <string name="feedback_instruction">Questions, ideas or problems? Send us a message. Add your email if you\'d like a reply. It\'s only used to answer you.</string>
+    <string name="feedback_name">Your name</string>
+    <string name="feedback_email">Email (optional)</string>
+    <string name="feedback_message">Your message</string>
+    <string name="feedback_rating">Rate the app</string>
+    <string name="feedback_send">Send</string>
+    <string name="feedback_error_name">Please enter your name.</string>
+    <string name="feedback_error_email">Please enter a valid email address.</string>
+    <string name="feedback_error_message">Please type a message.</string>
+    <string name="feedback_error_too_long">This is too long.</string>
+    <string name="feedback_sent">Thanks! Your message was sent.</string>
+    <string name="feedback_failed">Couldn\'t send your message. Check your internet connection and try again.</string>
+    <string name="feedback_wait">Please wait a minute before sending another message.</string>
+
+    <!-- About -->
+    <string name="about_title" translatable="false">%1$s %2$s</string>
+    <string name="about_text">An assistive app for people with hearing or speech difficulties.\n\nDeveloper: Husanboy Qodirov\n© 2021. All rights reserved.</string>
 </resources>

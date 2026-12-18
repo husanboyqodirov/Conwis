@@ -1,83 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:layout_centerInParent="true">
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:id="@+id/layoutSTT"
-        android:gravity="center"
-        android:padding="16dp">
+        android:padding="@dimen/screen_padding">
 
         <ImageView
-            android:layout_width="200dp"
-            android:layout_height="300dp"
-            android:src="@drawable/stt_1"
-            android:layout_marginTop="-100dp"/>
+            android:layout_width="@dimen/illustration_size"
+            android:layout_height="@dimen/illustration_size"
+            android:layout_gravity="center_horizontal"
+            android:importantForAccessibility="no"
+            android:src="@drawable/stt_illustration" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/stt_intro"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/stt_hint">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/txtResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="top|start"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="4"
+                android:textSize="26sp" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-                <Button
-                    android:id="@+id/btnCopy"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginRight="5dp"
-                    android:background="@drawable/border_dashed"
-                    android:text="Copy"
-                    android:layout_weight="1"
-                    android:drawableLeft="@drawable/ic_copy" />
-                <Button
-                    android:id="@+id/btnClear"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginRight="5dp"
-                    android:background="@drawable/border_dashed"
-                    android:text="Clear"
-                    android:drawableLeft="@drawable/ic_clear"
-                    android:layout_weight="1"/>
-                <Button
-                    android:id="@+id/btnShare"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Share"
-                    android:background="@drawable/border_dashed"
-                    android:drawableLeft="@drawable/ic_share"
-                    android:layout_weight="1"/>
-            </LinearLayout>
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
 
-            <EditText
-                android:id="@+id/txtResult"
-                android:layout_width="match_parent"
-                android:textSize="24sp"
-                android:layout_marginTop="20dp"
-                android:inputType="textMultiLine"
-                android:hint="Your speech is shown here..."
-                android:layout_height="wrap_content"/>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCopy"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="@string/stt_copy"
+                app:icon="@drawable/ic_copy" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnClear"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="@string/stt_clear"
+                app:icon="@drawable/ic_clear" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShare"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/stt_share"
+                app:icon="@drawable/ic_share" />
         </LinearLayout>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnListen"
             android:layout_width="match_parent"
-            android:layout_marginTop="20dp"
-            android:layout_height="wrap_content"
-            android:padding="20dp"
-            android:textSize="17sp"
-            android:text="Tap to open Microphone"
-            android:background="@drawable/rounded_button"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white"/>
-
+            android:layout_height="@dimen/big_button_height"
+            android:layout_marginTop="16dp"
+            android:text="@string/stt_listen"
+            android:textSize="18sp"
+            app:icon="@drawable/ic_mic"
+            app:iconGravity="textStart" />
     </LinearLayout>
-
-</RelativeLayout>
+</androidx.core.widget.NestedScrollView>

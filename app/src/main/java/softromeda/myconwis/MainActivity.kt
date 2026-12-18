@@ -1,184 +1,148 @@
 package softromeda.myconwis
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.os.Handler
-import android.view.*
-import android.widget.EditText
-import android.widget.RatingBar
-import android.widget.Toast
-import androidx.appcompat.app.ActionBarDrawerToggle
-import androidx.appcompat.app.AlertDialog
+import android.view.Menu
+import android.view.MenuItem
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.GravityCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import com.google.firebase.database.FirebaseDatabase
-import kotlinx.android.synthetic.main.activity_main.*
-import kotlinx.android.synthetic.main.fragment_stt.*
-import kotlinx.android.synthetic.main.fragment_tts.*
-import kotlinx.android.synthetic.main.fragment_tts.layoutTTS
-import softromeda.hadisisharif.FireXabar
-import kotlin.system.exitProcess
-
+import androidx.fragment.app.commit
+import androidx.lifecycle.Lifecycle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import softromeda.myconwis.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
-    lateinit var toggle: ActionBarDrawerToggle
-    var doubleBackToExitOnce:Boolean = false
+    private lateinit var binding: ActivityMainBinding
+
+    /** Back on the Listen or Practice tab returns to Speak instead of closing the app. */
+    private val backToHome = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            binding.bottomNav.selectedItemId = R.id.nav_speak
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        setSupportActionBar(binding.toolbar)
+        onBackPressedDispatcher.addCallback(this, backToHome)
 
-        toggle = ActionBarDrawerToggle(this, drawerLayout, R.string.open, R.string.close)
-        drawerLayout.addDrawerListener(toggle)
-        toggle.syncState()
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        navView.setNavigationItemSelectedListener {
-            when(it.itemId) {
-                R.id.menuTTS -> {
-                    val frag_tts = Fragment_tts()
-                    loadFragment(1, frag_tts)
-                    drawerLayout.closeDrawer(GravityCompat.START);
-                }
-                R.id.menuSTT -> {
-                    val frag_stt = Fragment_stt()
-                    loadFragment(2, frag_stt)
-                    drawerLayout.closeDrawer(GravityCompat.START);
-                }
-                R.id.menu_pronunciation -> {
-                    val intent = Intent(this, PronunciationActivity::class.java)
-                    startActivity(intent)
-                }
-                R.id.menu_update -> {
-                    val browserIntent =
-                        Intent(Intent.ACTION_VIEW, Uri.parse("https://telegram.org"))
-                    startActivity(browserIntent)
-                }
-                R.id.menu_settings -> {
-                    val intent = Intent(this, PreferencesActivity::class.java)
-                    startActivity(intent)
-                }
-                R.id.menu_feedback -> {
-                    send_feedback()
-                }
-                R.id.menu_about -> {
-                    var dialogView: View = View.inflate(this, R.layout.about_layout, null)
-                    var dlg = AlertDialog.Builder(this)
-                    dlg.setView(dialogView)
-                    dlg.setPositiveButton("OK", null)
-                    dlg.show()
-                    true
-                }
-            }
+        // The app bar and bottom bar handle the status and navigation bars
+        // themselves; here we only make room for the on-screen keyboard.
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+            view.updatePadding(bottom = ime)
+            binding.bottomNav.isVisible = ime == 0
+            insets
+        }
+
+        binding.bottomNav.setOnItemSelectedListener { item ->
+            showTab(item.itemId)
             true
         }
+        binding.bottomNav.setOnItemReselectedListener { /* already showing */ }
 
-        btnTTS.setOnClickListener {
-            val frag_tts = Fragment_tts()
-            loadFragment(1, frag_tts)
-        }
-        btnSTT.setOnClickListener {
-            val frag_stt = Fragment_stt()
-            loadFragment(2, frag_stt)
+        val selected = savedInstanceState?.getInt(KEY_TAB) ?: R.id.nav_speak
+        if (savedInstanceState == null) {
+            binding.bottomNav.selectedItemId = selected
+        } else {
+            updateChrome(selected)
         }
     }
 
-
-    override fun onBackPressed() {
-        if(doubleBackToExitOnce){
-            super.onBackPressed()
-            return
-        }
-        this.doubleBackToExitOnce = true
-        Toast.makeText(this, "Please press again to exit.", Toast.LENGTH_SHORT).show()
-        Handler().postDelayed({
-            kotlin.run { doubleBackToExitOnce = false }
-        }, 2000)
-
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_TAB, binding.bottomNav.selectedItemId)
     }
 
-    fun send_feedback() {
-        val dialogView: View = View.inflate(this, R.layout.xabar_layout, null)
-        val dlg = AlertDialog.Builder(this)
-        dlg.setTitle("Send your Feedback")
-        dlg.setIcon(R.drawable.email)
-        dlg.setView(dialogView)
-        dlg.setPositiveButton("Send") { dialog, which ->
-            run {
-                val dlgName: EditText = dialogView.findViewById(R.id.editIsm)
-                val dlgEmail: EditText = dialogView.findViewById(R.id.editEmail)
-                val dlgXabar: EditText = dialogView.findViewById(R.id.txtXabar)
-                val dlgRating: RatingBar = dialogView.findViewById(R.id.txtRating)
-
-                if (dlgName.text.isNullOrEmpty()) {
-                    val toast = Toast.makeText(this, "Enter your name!", Toast.LENGTH_LONG)
-                    toast.setGravity(Gravity.CENTER, 0, 0)
-                    toast.show()
-                } else if (dlgEmail.text.isNullOrEmpty()) {
-                    val toast = Toast.makeText(this, "Enter your Email!", Toast.LENGTH_LONG)
-                    toast.setGravity(Gravity.CENTER, 0, 0)
-                    toast.show()
-                } else if (dlgXabar.text.isNullOrEmpty()) {
-                    val toast = Toast.makeText(this, "Type your message...!", Toast.LENGTH_LONG)
-                    toast.setGravity(Gravity.CENTER, 0, 0)
-                    toast.show()
-                } else {
-                    val dlName = dlgName.text.toString()
-                    val dlEmail = dlgEmail.text.toString()
-                    val dlXabar = dlgXabar.text.toString()
-                    val dlRating = dlgRating.rating.toString()
-
-                    val ref = FirebaseDatabase.getInstance().getReference("messages")
-                    val xabarId = ref.push().key
-                    val xabar = xabarId?.let { FireXabar(it, dlName, dlEmail, dlXabar, dlRating) }
-                    if (xabarId != null) {
-                        ref.child(xabarId).setValue(xabar).addOnCompleteListener {
-                            val toast = Toast.makeText(this@MainActivity, "Your message was sent!", Toast.LENGTH_LONG)
-                            toast.setGravity(Gravity.CENTER, 0, 0)
-                            toast.show()
-                        }
-                    }
+    /** Keeps each tab's fragment alive (so typed text survives switching tabs) and shows one. */
+    private fun showTab(itemId: Int) {
+        val tag = tagFor(itemId)
+        val fm = supportFragmentManager
+        fm.commit {
+            setReorderingAllowed(true)
+            TAB_IDS.map(::tagFor).filter { it != tag }.forEach { other ->
+                fm.findFragmentByTag(other)?.let {
+                    hide(it)
+                    setMaxLifecycle(it, Lifecycle.State.STARTED)
                 }
             }
+            val existing = fm.findFragmentByTag(tag)
+            if (existing == null) {
+                add(R.id.fragmentContainer, newFragment(itemId), tag)
+            } else {
+                show(existing)
+                setMaxLifecycle(existing, Lifecycle.State.RESUMED)
+            }
         }
-        dlg.setNegativeButton("Cancel", null)
-        dlg.show()
+        updateChrome(itemId)
+    }
+
+    private fun updateChrome(itemId: Int) {
+        supportActionBar?.setTitle(
+            when (itemId) {
+                R.id.nav_listen -> R.string.title_stt
+                R.id.nav_practice -> R.string.title_practice
+                else -> R.string.title_tts
+            },
+        )
+        backToHome.isEnabled = itemId != R.id.nav_speak
+    }
+
+    private fun newFragment(itemId: Int): Fragment = when (itemId) {
+        R.id.nav_listen -> SpeechToTextFragment()
+        R.id.nav_practice -> PracticeFragment()
+        else -> TextToSpeechFragment()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        val inflater: MenuInflater = menuInflater
-        inflater.inflate(R.menu.main_menu, menu)
+        menuInflater.inflate(R.menu.main_menu, menu)
         return true
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-
-        if(toggle.onOptionsItemSelected(item)) {
-            return true
+    override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
+        R.id.action_settings -> {
+            startActivity(Intent(this, PreferencesActivity::class.java))
+            true
         }
-        return when (item.itemId) {
-            R.id.m_chiqish -> {
-                exitProcess(-1)
+        R.id.action_feedback -> {
+            if (supportFragmentManager.findFragmentByTag(FeedbackDialogFragment.TAG) == null) {
+                FeedbackDialogFragment().show(supportFragmentManager, FeedbackDialogFragment.TAG)
             }
-            else -> super.onOptionsItemSelected(item)
+            true
         }
+        R.id.action_update -> {
+            openStorePage()
+            true
+        }
+        R.id.action_about -> {
+            showAbout()
+            true
+        }
+        else -> super.onOptionsItemSelected(item)
     }
 
+    private fun showAbout() {
+        MaterialAlertDialogBuilder(this)
+            .setIcon(R.mipmap.ic_launcher)
+            .setTitle(getString(R.string.about_title, getString(R.string.app_name), BuildConfig.VERSION_NAME))
+            .setMessage(R.string.about_text)
+            .setPositiveButton(R.string.common_ok, null)
+            .show()
+    }
 
-
-    private fun loadFragment(fid: Int, fragment: Fragment) {
-
-        if(fid == 1) {
-            layoutSTT.setVisibility(View.GONE);
-        } else if (fid == 2) {
-            layoutTTS.setVisibility(View.GONE);
-        }
-
-        val fragmentManager = supportFragmentManager
-        val fragmentTransaction = fragmentManager.beginTransaction()
-        fragmentTransaction.replace(R.id.fragmentView, fragment)
-        fragmentTransaction.commit()
+    private companion object {
+        const val KEY_TAB = "selected_tab"
+        val TAB_IDS = listOf(R.id.nav_speak, R.id.nav_listen, R.id.nav_practice)
+        fun tagFor(itemId: Int) = "tab_$itemId"
     }
 }
