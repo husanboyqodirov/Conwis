@@ -2,7 +2,6 @@ package softromeda.myconwis
 
 import android.app.Dialog
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
@@ -16,7 +15,7 @@ class FeedbackDialogFragment : DialogFragment() {
     private val binding get() = _binding!!
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        _binding = DialogFeedbackBinding.inflate(LayoutInflater.from(requireContext()))
+        _binding = DialogFeedbackBinding.inflate(requireActivity().layoutInflater)
         return MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.feedback_title)
             .setView(binding.root)
