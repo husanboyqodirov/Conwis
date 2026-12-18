@@ -43,6 +43,10 @@ jobs:
       - name: Build, unit test and lint
         run: ./gradlew assembleDebug testDebugUnitTest lintDebug
 
+      - name: Show lint findings
+        if: always()
+        run: cat app/build/reports/lint-results-debug.txt 2>/dev/null || true
+
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v6
