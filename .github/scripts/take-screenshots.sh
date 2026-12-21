@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Installs the debug APK on a running emulator and saves screenshots of the
+# main screens to docs/screenshots. Used by the "Screenshots" workflow.
+set -euo pipefail
+
+PKG=softromeda.myconwis
+OUT=docs/screenshots
+mkdir -p "$OUT"
+
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+
+# Clean status bar: fixed clock, full battery, no notifications.
+adb shell settings put global sysui_demo_allowed 1
+adb shell am broadcast -a com.android.systemui.demo -e command enter >/dev/null
+adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0900 >/dev/null
+adb shell am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false >/dev/null
+adb shell am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 >/dev/null
+adb shell am broadcast -a com.android.systemui.demo -e command notifications -e visible false >/dev/null
+
+shot() {
+  sleep 2
+  adb exec-out screencap -p > "$OUT/$1.png"
+  echo "saved $OUT/$1.png"
+}
+
+# Prints "x y" for the centre of the first node whose attribute matches.
+center_of() {
+  local attr=$1 value=$2
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+  adb shell cat /sdcard/ui.xml | python3 -c '
+import re, sys
+attr, value = sys.argv[1], sys.argv[2]
+xml = sys.stdin.read()
+for node in re.findall(r"<node [^>]*>", xml):
+    m = re.search(r"%s=\"([^\"]*)\"" % attr, node)
+    if m and m.group(1) == value:
+        b = list(map(int, re.findall(r"\d+", re.search(r"bounds=\"([^\"]*)\"", node).group(1))))
+        print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+        break
+' "$attr" "$value"
+}
+
+tap() {
+  local xy
+  xy=$(center_of "$1" "$2")
+  if [ -z "$xy" ]; then echo "not found: $1=$2"; return 1; fi
+  adb shell input tap $xy
+  sleep 1.5
+}
+
+launch() {
+  adb shell am force-stop $PKG
+  adb shell am start -W -n $PKG/.MainActivity >/dev/null
+  sleep 4
+}
+
+take_set() {
+  local suffix=$1
+  launch
+  tap resource-id "$PKG:id/edtText"
+  adb shell input text "Hello%sand%swelcome%sto%sMy%sConWis"
+  adb shell input keyevent 111 # Escape hides the keyboard
+  shot "speak$suffix"
+  tap text "Listen"
+  shot "listen$suffix"
+  tap text "Practice"
+  shot "practice$suffix"
+  tap content-desc "Settings"
+  shot "settings$suffix"
+}
+
+adb shell cmd uimode night no
+take_set ""
+adb shell cmd uimode night yes
+take_set "-dark"
+adb shell cmd uimode night no
