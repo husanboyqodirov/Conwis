@@ -41,9 +41,20 @@ for node in re.findall(r"<node [^>]*>", xml):
 }
 
 tap() {
-  local xy
-  xy=$(center_of "$1" "$2")
-  if [ -z "$xy" ]; then echo "not found: $1=$2"; return 1; fi
+  local xy="" try
+  for try in 1 2 3 4 5; do
+    xy=$(center_of "$1" "$2")
+    [ -n "$xy" ] && break
+    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null
+    sleep 3
+  done
+  if [ -z "$xy" ]; then
+    echo "not found: $1=$2. Screen shows:"
+    adb shell cat /sdcard/ui.xml | grep -oE '(text|resource-id|content-desc|package)="[^"]+"' | sort -u | head -60
+    echo "--- crashes ---"
+    adb logcat -d -b crash | tail -60
+    return 1
+  fi
   adb shell input tap $xy
   sleep 1.5
 }
@@ -68,6 +79,10 @@ take_set() {
   tap content-desc "Settings"
   shot "settings$suffix"
 }
+
+# Let the freshly booted system settle before the first launch.
+sleep 20
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null
 
 adb shell cmd uimode night no
 take_set ""
