@@ -3,10 +3,14 @@ package softromeda.myconwis
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.text.TextPaint
+import android.util.TypedValue
 import android.view.WindowManager
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
+import androidx.core.view.doOnLayout
+import androidx.core.widget.TextViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -39,7 +43,9 @@ class ShowTextActivity : AppCompatActivity() {
             insets
         }
 
-        binding.txtShown.text = intent.getStringExtra(EXTRA_TEXT).orEmpty()
+        val text = intent.getStringExtra(EXTRA_TEXT).orEmpty()
+        binding.txtShown.text = text
+        binding.txtShown.doOnLayout { fitLongestWord(text) }
         flipped = savedInstanceState?.getBoolean(KEY_FLIPPED) ?: false
         applyFlip()
         binding.btnFlip.setOnClickListener {
@@ -54,6 +60,32 @@ class ShowTextActivity : AppCompatActivity() {
         outState.putBoolean(KEY_FLIPPED, flipped)
     }
 
+    /**
+     * Auto-sizing alone happily splits a long word across lines ("welc / ome").
+     * Cap the largest size so the longest word always fits on one line.
+     */
+    private fun fitLongestWord(text: String) {
+        val view = binding.txtShown
+        val width = view.width - view.paddingLeft - view.paddingRight
+        if (width <= 0) return
+        val paint = TextPaint(view.paint)
+        val min = resources.getDimension(R.dimen.show_min_text)
+        var max = resources.getDimension(R.dimen.show_max_text)
+        paint.textSize = max
+        val longest = text.split(Regex("\\s+")).maxByOrNull { paint.measureText(it) } ?: return
+        while (max > min && paint.measureText(longest) > width) {
+            max -= STEP_PX
+            paint.textSize = max
+        }
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+            view,
+            min.toInt(),
+            max.toInt().coerceAtLeast(min.toInt() + 1),
+            STEP_PX.toInt(),
+            TypedValue.COMPLEX_UNIT_PX,
+        )
+    }
+
     private fun applyFlip() {
         binding.txtShown.rotation = if (flipped) 180f else 0f
     }
@@ -61,6 +93,7 @@ class ShowTextActivity : AppCompatActivity() {
     companion object {
         private const val EXTRA_TEXT = "text"
         private const val KEY_FLIPPED = "flipped"
+        private const val STEP_PX = 2f
 
         fun open(context: Context, text: String) {
             if (text.isBlank()) return
