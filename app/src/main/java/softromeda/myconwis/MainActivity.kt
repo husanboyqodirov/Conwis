@@ -51,11 +51,12 @@ class MainActivity : AppCompatActivity() {
         }
         binding.bottomNav.setOnItemReselectedListener { /* already showing */ }
 
-        val selected = savedInstanceState?.getInt(KEY_TAB) ?: R.id.nav_speak
         if (savedInstanceState == null) {
-            binding.bottomNav.selectedItemId = selected
+            // Speak is already the selected item, so setting it would only fire the
+            // reselect listener. Add its fragment directly.
+            showTab(R.id.nav_speak)
         } else {
-            updateChrome(selected)
+            updateChrome(savedInstanceState.getInt(KEY_TAB, R.id.nav_speak))
         }
     }
 
