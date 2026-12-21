@@ -14,6 +14,16 @@ Speaking and listening work in English (US) and Korean. The app itself is
 available in English, Korean and Uzbek and follows the phone's light or dark
 theme.
 
+## Screenshots
+
+| Speak | Listen | Practice | Settings |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/speak.png" width="200" alt="Text to speech screen"> | <img src="docs/screenshots/listen.png" width="200" alt="Speech to text screen"> | <img src="docs/screenshots/practice.png" width="200" alt="Pronunciation practice screen"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings screen"> |
+| <img src="docs/screenshots/speak-dark.png" width="200" alt="Text to speech screen, dark theme"> | <img src="docs/screenshots/listen-dark.png" width="200" alt="Speech to text screen, dark theme"> | <img src="docs/screenshots/practice-dark.png" width="200" alt="Pronunciation practice screen, dark theme"> | <img src="docs/screenshots/settings-dark.png" width="200" alt="Settings screen, dark theme"> |
+
+The screenshots are taken on an Android emulator by the **Screenshots**
+workflow. Run it from the Actions tab to refresh them after a UI change.
+
 ## Requirements
 
 - Android 7.0 (API 24) or newer
