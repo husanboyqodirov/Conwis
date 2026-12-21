@@ -19,7 +19,7 @@ import com.google.android.material.snackbar.Snackbar
 import softromeda.myconwis.databinding.FragmentPracticeBinding
 import java.util.Locale
 
-/** English pronunciation exercise: read the word, say it, get instant feedback. */
+/** Pronunciation exercise in English or Korean: read the word, say it, get instant feedback. */
 class PracticeFragment : Fragment() {
 
     private var _binding: FragmentPracticeBinding? = null
@@ -44,14 +44,21 @@ class PracticeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.btnPronounce.setOnClickListener { listen() }
         binding.btnNext.setOnClickListener { onNext() }
-        binding.btnHear.isEnabled = false
         binding.btnHear.setOnClickListener {
             viewModel.currentWord?.let { speaker?.speak(it.word, 0.9f) }
         }
-        // The practice words are English, so the voice is always US English.
-        speaker = Speaker(requireContext(), Locale.US) { status ->
-            _binding?.btnHear?.isEnabled = status == Speaker.Status.READY
+        binding.toggleLanguage.check(
+            if (viewModel.language == SpeechLanguage.KOREAN) R.id.btnPracticeKorean else R.id.btnPracticeEnglish,
+        )
+        binding.toggleLanguage.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            val chosen = if (checkedId == R.id.btnPracticeKorean) SpeechLanguage.KOREAN else SpeechLanguage.ENGLISH_US
+            if (chosen == viewModel.language) return@addOnButtonCheckedListener
+            viewModel.switchLanguage(chosen)
+            startVoice()
+            render()
         }
+        startVoice()
 
         // "Results" only shows in the toolbar while this tab is on screen.
         requireActivity().addMenuProvider(object : MenuProvider {
@@ -69,6 +76,15 @@ class PracticeFragment : Fragment() {
         render()
     }
 
+    /** The "Listen" voice always matches the exercise language. */
+    private fun startVoice() {
+        speaker?.release()
+        binding.btnHear.isEnabled = false
+        speaker = Speaker(requireContext(), viewModel.language.locale) { status ->
+            _binding?.btnHear?.isEnabled = status == Speaker.Status.READY
+        }
+    }
+
     override fun onPause() {
         super.onPause()
         speaker?.stop()
@@ -76,7 +92,13 @@ class PracticeFragment : Fragment() {
 
     private fun listen() {
         try {
-            recognizeSpeech.launch(SpeechRecognition.intent("en-US", getString(R.string.speech_prompt)))
+            recognizeSpeech.launch(
+                SpeechRecognition.intent(
+                    viewModel.language.languageTag,
+                    getString(R.string.speech_prompt),
+                    AppPrefs(requireContext()).preferOffline,
+                ),
+            )
         } catch (_: ActivityNotFoundException) {
             Snackbar.make(binding.root, R.string.stt_not_supported, Snackbar.LENGTH_LONG).show()
         }
@@ -103,7 +125,10 @@ class PracticeFragment : Fragment() {
         val b = _binding ?: return
         val word = viewModel.currentWord
         b.txtWord.text = word?.word.orEmpty()
-        b.txtPronunciation.text = word?.ipa?.takeIf { it.isNotEmpty() }?.let { "[$it]" }.orEmpty()
+        // English shows IPA in brackets; Korean shows the romanized spelling.
+        b.txtPronunciation.text = word?.ipa?.takeIf { it.isNotEmpty() }?.let {
+            if (viewModel.language == SpeechLanguage.ENGLISH_US) "[$it]" else it
+        }.orEmpty()
 
         when (viewModel.outcome) {
             PracticeViewModel.Outcome.NONE -> {

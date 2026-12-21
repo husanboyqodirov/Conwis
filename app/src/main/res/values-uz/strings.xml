@@ -23,9 +23,8 @@
     <string name="tts_install_voice">Oʻrnatish</string>
     <string name="tts_init_failed">Bu qurilmada matnni nutqqa oʻgirish imkoniyati yoʻq.</string>
 
-    <string name="stt_intro">Mikrofon tugmasini bosing va suhbatdoshingiz gapirsin. Uning soʻzlari shu yerda chiqadi.</string>
+    <string name="stt_intro">Tinglashni boshlash tugmasini bosing va suhbatdoshingiz gapirsin. Uning soʻzlari gapirayotgan paytdayoq shu yerda chiqadi.</string>
     <string name="stt_hint">Tanilgan nutq shu yerda chiqadi</string>
-    <string name="stt_listen">Gapirish uchun bosing</string>
     <string name="stt_copy">Nusxalash</string>
     <string name="stt_clear">Tozalash</string>
     <string name="stt_share">Ulashish</string>
@@ -79,4 +78,41 @@
     <string name="feedback_wait">Keyingi xabarni bir daqiqadan soʻng yuboring.</string>
 
     <string name="about_text">Eshitish yoki nutqida muammosi bor insonlar uchun yordamchi ilova.\n\nDasturchi: Husanboy Qodirov\n© 2021. Barcha huquqlar himoyalangan.</string>
+
+    <!-- Added in 2.1 -->
+    <string name="action_history">Tarix</string>
+    <string name="phrases_title">Tez iboralar</string>
+    <string name="phrases_save">Saqlash</string>
+    <string name="phrases_help">Iborani aytish uchun ustiga bosing. Toʻliq ekranda koʻrsatish yoki oʻchirish uchun bosib turing.</string>
+    <string name="phrases_empty">Avval iborani yozing, keyin Saqlash tugmasini bosing.</string>
+    <string name="phrases_saved">Ibora saqlandi</string>
+    <string name="phrases_delete">Iborani oʻchirish</string>
+    <string name="show_full_screen">Toʻliq ekranda koʻrsatish</string>
+    <string name="show_flip">Aylantirish</string>
+    <string name="show_close">Yopish</string>
+    <string name="live_start">Tinglashni boshlash</string>
+    <string name="live_stop">Tinglashni toʻxtatish</string>
+    <string name="live_listening">Tinglanmoqda… Soʻzlar aytilishi bilan chiqadi.</string>
+    <string name="live_permission_denied">Jonli subtitrlar uchun ConWis ga mikrofon kerak. Bir jumlali rejimdan baribir foydalanishingiz mumkin.</string>
+    <string name="live_error_network">Internet aloqasi yoʻqligi sababli tinglash toʻxtadi. Internetsiz tinglash uchun Sozlamalarda Oflayn ishlashni yoqing.</string>
+    <string name="live_error_language">Bu til hali oflayn tinglash uchun mavjud emas. Uni Sozlamalarda yuklab oling yoki Oflayn ishlashni oʻchiring.</string>
+    <string name="live_error_other">Tinglash toʻxtadi. Qayta urinish uchun Tinglashni boshlash tugmasini bosing.</string>
+    <string name="history_title">Suhbatlar tarixi</string>
+    <string name="history_empty">Hozircha hech narsa yoʻq. Aytganlaringiz va eshitganlaringiz faqat shu telefonda saqlanadi.</string>
+    <string name="history_off">Suhbatlar tarixi oʻchirilgan. Uni Sozlamalarda yoqishingiz mumkin.</string>
+    <string name="history_me">Siz aytdingiz</string>
+    <string name="history_them">Suhbatdosh aytdi</string>
+    <string name="history_share">Ulashish</string>
+    <string name="history_clear">Hammasini oʻchirish</string>
+    <string name="history_clear_title">Butun tarix oʻchirilsinmi?</string>
+    <string name="history_clear_message">Aytgan va eshitgan barcha gaplaringiz shu telefondan oʻchiriladi. Buni qaytarib boʻlmaydi.</string>
+    <string name="settings_offline">Oflayn ishlash</string>
+    <string name="settings_offline_help">Telefoningiz qoʻllasa, internetsiz tinglaydi. Tanish aniqligi biroz pastroq boʻlishi mumkin.</string>
+    <string name="settings_offline_download">Oflayn nutqni yuklab olish</string>
+    <string name="settings_offline_download_started">%1$s uchun oflayn nutq yuklab olinmoqda. Jarayon telefoningizda koʻrinadi.</string>
+    <string name="settings_offline_download_failed">Bu telefonda yuklab olishni boshlab boʻlmadi.</string>
+    <string name="settings_history">Suhbatlar tarixini saqlash</string>
+    <string name="settings_history_help">Aytgan va eshitganlaringizni faqat shu telefonda saqlaydi. Hech qachon yuklanmaydi va zaxiralanmaydi.</string>
+    <string name="practice_lang_english">Ingliz tili</string>
+    <string name="practice_lang_korean">Koreys tili</string>
 </resources>

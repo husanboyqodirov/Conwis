@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Live captions listen through the microphone. Asked for only when they are started. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
     <!-- Android 11+ package visibility: lets the app find the device's
          speech recognizer and text-to-speech engines. -->
     <queries>
@@ -45,6 +48,18 @@
             android:exported="false"
             android:label="@string/action_settings"
             android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false"
+            android:label="@string/history_title"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".ShowTextActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:exported="false"
+            android:theme="@style/Theme.Conwis.Show" />
     </application>
 
 </manifest>

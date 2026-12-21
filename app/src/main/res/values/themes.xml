@@ -15,4 +15,9 @@
         <item name="colorTertiaryContainer">@color/brand_tertiary_container</item>
         <item name="colorOnTertiaryContainer">@color/brand_on_tertiary_container</item>
     </style>
+
+    <!-- Full-screen view for showing text to someone else. -->
+    <style name="Theme.Conwis.Show">
+        <item name="android:windowBackground">@color/show_background</item>
+    </style>
 </resources>

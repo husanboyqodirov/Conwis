@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/show_background"
+    android:orientation="vertical">
+
+    <!-- Large, high-contrast text that fills the screen. -->
+    <TextView
+        android:id="@+id/txtShown"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:accessibilityLiveRegion="polite"
+        app:autoSizeMaxTextSize="160sp"
+        app:autoSizeMinTextSize="24sp"
+        app:autoSizeStepGranularity="2sp"
+        app:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:padding="24dp"
+        android:textColor="@color/show_text"
+        android:textStyle="bold"
+        tools:text="Could you say that again?" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFlip"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/big_button_height"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="@string/show_flip"
+            android:textColor="@color/show_text"
+            app:icon="@drawable/ic_flip"
+            app:iconGravity="textStart"
+            app:iconTint="@color/show_text"
+            app:strokeColor="@color/show_text" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnClose"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/big_button_height"
+            android:layout_weight="1"
+            android:text="@string/show_close"
+            android:textColor="@color/show_text"
+            app:icon="@drawable/ic_close"
+            app:iconGravity="textStart"
+            app:iconTint="@color/show_text"
+            app:strokeColor="@color/show_text" />
+    </LinearLayout>
+</LinearLayout>

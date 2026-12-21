@@ -23,9 +23,8 @@
     <string name="tts_install_voice">설치</string>
     <string name="tts_init_failed">이 기기에서는 텍스트 음성 변환을 사용할 수 없습니다.</string>
 
-    <string name="stt_intro">마이크 버튼을 누르고 상대방이 말하게 하세요. 말한 내용이 여기에 표시됩니다.</string>
+    <string name="stt_intro">듣기 시작을 누르고 상대방이 말하게 하세요. 말하는 동안 내용이 여기에 표시됩니다.</string>
     <string name="stt_hint">인식된 말이 여기에 표시됩니다</string>
-    <string name="stt_listen">눌러서 말하기</string>
     <string name="stt_copy">복사</string>
     <string name="stt_clear">지우기</string>
     <string name="stt_share">공유</string>
@@ -79,4 +78,41 @@
     <string name="feedback_wait">1분 후에 다시 보내 주세요.</string>
 
     <string name="about_text">청각 또는 언어 장애가 있는 분들을 위한 보조 앱입니다.\n\n개발자: Husanboy Qodirov\n© 2021. All rights reserved.</string>
+
+    <!-- Added in 2.1 -->
+    <string name="action_history">기록</string>
+    <string name="phrases_title">자주 쓰는 말</string>
+    <string name="phrases_save">저장</string>
+    <string name="phrases_help">문구를 누르면 말해 줍니다. 길게 누르면 전체 화면으로 보거나 삭제할 수 있어요.</string>
+    <string name="phrases_empty">먼저 문구를 입력한 뒤 저장을 누르세요.</string>
+    <string name="phrases_saved">문구를 저장했습니다</string>
+    <string name="phrases_delete">문구 삭제</string>
+    <string name="show_full_screen">전체 화면으로 보기</string>
+    <string name="show_flip">뒤집기</string>
+    <string name="show_close">닫기</string>
+    <string name="live_start">듣기 시작</string>
+    <string name="live_stop">듣기 중지</string>
+    <string name="live_listening">듣는 중… 말하는 대로 글자가 나타납니다.</string>
+    <string name="live_permission_denied">실시간 자막을 쓰려면 마이크 권한이 필요합니다. 한 문장 모드는 계속 사용할 수 있어요.</string>
+    <string name="live_error_network">인터넷 연결이 없어 듣기가 중지되었습니다. 설정에서 오프라인 사용을 켜면 인터넷 없이 들을 수 있어요.</string>
+    <string name="live_error_language">이 언어는 아직 오프라인으로 사용할 수 없습니다. 설정에서 내려받거나 오프라인 사용을 끄세요.</string>
+    <string name="live_error_other">듣기가 중지되었습니다. 듣기 시작을 눌러 다시 시도하세요.</string>
+    <string name="history_title">대화 기록</string>
+    <string name="history_empty">아직 기록이 없습니다. 말하고 들은 내용은 이 휴대폰에만 저장됩니다.</string>
+    <string name="history_off">대화 기록이 꺼져 있습니다. 설정에서 켤 수 있어요.</string>
+    <string name="history_me">내가 한 말</string>
+    <string name="history_them">상대방이 한 말</string>
+    <string name="history_share">공유</string>
+    <string name="history_clear">모두 삭제</string>
+    <string name="history_clear_title">기록을 모두 삭제할까요?</string>
+    <string name="history_clear_message">말하고 들은 모든 내용이 이 휴대폰에서 삭제됩니다. 되돌릴 수 없습니다.</string>
+    <string name="settings_offline">오프라인 사용</string>
+    <string name="settings_offline_help">휴대폰이 지원하면 인터넷 없이 듣습니다. 인식 정확도가 조금 낮을 수 있어요.</string>
+    <string name="settings_offline_download">오프라인 음성 내려받기</string>
+    <string name="settings_offline_download_started">%1$s 오프라인 음성을 내려받는 중입니다. 진행 상황은 휴대폰에 표시됩니다.</string>
+    <string name="settings_offline_download_failed">이 휴대폰에서는 내려받기를 시작할 수 없습니다.</string>
+    <string name="settings_history">대화 기록 저장</string>
+    <string name="settings_history_help">말하고 들은 내용을 이 휴대폰에만 보관합니다. 업로드하거나 백업하지 않습니다.</string>
+    <string name="practice_lang_english">영어</string>
+    <string name="practice_lang_korean">한국어</string>
 </resources>

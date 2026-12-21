@@ -6,9 +6,18 @@ ConWis is an assistive Android app for people with hearing or speech
 difficulties.
 
 - **Speak:** type a sentence and the phone says it aloud, at the speed you choose.
-- **Listen:** the other person speaks and their words appear as large text that
-  you can copy, edit or share.
-- **Practice:** an English pronunciation exercise with instant feedback and a score.
+- **Quick phrases:** save sentences you use often and say them with one tap.
+- **Listen (live captions):** the other person speaks and their words appear as
+  large text while they talk. You can copy, edit or share the text.
+- **Show full screen:** show any text in huge letters, and turn it upside down
+  for someone sitting across the table.
+- **Conversation history:** what you said and heard is kept on the phone, to read
+  again or share. It is never uploaded and can be turned off.
+- **Work offline:** on phones that support it (Android 12+), listening can run
+  on the device without the internet. Android 13+ can download the offline
+  language from Settings.
+- **Practice:** pronunciation exercises in English (with IPA) and Korean (with
+  romanization), with instant feedback and a score.
 
 Speaking and listening work in English (US) and Korean. The app itself is
 available in English, Korean and Uzbek and follows the phone's light or dark
@@ -16,10 +25,19 @@ theme.
 
 ## Screenshots
 
+| Speak | Show full screen | Listen |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/speak.png" width="200" alt="Speak screen with quick phrases"> | <img src="docs/screenshots/show.png" width="200" alt="Text shown full screen"> | <img src="docs/screenshots/listen.png" width="200" alt="Live captions screen"> |
+
+| Practice | Korean practice | Settings |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/practice.png" width="200" alt="English pronunciation practice"> | <img src="docs/screenshots/practice-korean.png" width="200" alt="Korean pronunciation practice"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings screen"> |
+
+Dark theme:
+
 | Speak | Listen | Practice | Settings |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/speak.png" width="200" alt="Text to speech screen"> | <img src="docs/screenshots/listen.png" width="200" alt="Speech to text screen"> | <img src="docs/screenshots/practice.png" width="200" alt="Pronunciation practice screen"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings screen"> |
-| <img src="docs/screenshots/speak-dark.png" width="200" alt="Text to speech screen, dark theme"> | <img src="docs/screenshots/listen-dark.png" width="200" alt="Speech to text screen, dark theme"> | <img src="docs/screenshots/practice-dark.png" width="200" alt="Pronunciation practice screen, dark theme"> | <img src="docs/screenshots/settings-dark.png" width="200" alt="Settings screen, dark theme"> |
+| <img src="docs/screenshots/speak-dark.png" width="200" alt="Speak screen, dark theme"> | <img src="docs/screenshots/listen-dark.png" width="200" alt="Live captions screen, dark theme"> | <img src="docs/screenshots/practice-dark.png" width="200" alt="Pronunciation practice, dark theme"> | <img src="docs/screenshots/settings-dark.png" width="200" alt="Settings screen, dark theme"> |
 
 The screenshots are taken on an Android emulator by the **Screenshots**
 workflow. Run it from the Actions tab to refresh them after a UI change.
@@ -28,6 +46,7 @@ workflow. Run it from the Actions tab to refresh them after a UI change.
 
 - Android 7.0 (API 24) or newer
 - A speech recognizer (usually the Google app) and a text-to-speech engine on the device
+- Live captions ask for microphone access the first time. Without it, the app falls back to the system's one-sentence speech window.
 
 ## Building
 

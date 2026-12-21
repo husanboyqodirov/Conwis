@@ -1,6 +1,12 @@
 package softromeda.myconwis
 
+import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import androidx.annotation.RequiresApi
+import androidx.core.view.isVisible
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -9,10 +15,11 @@ import androidx.core.view.updatePadding
 import com.google.android.material.snackbar.Snackbar
 import softromeda.myconwis.databinding.ActivityPreferencesBinding
 
-/** Lets people choose the language used for speaking and listening. */
+/** Speaking/listening language, offline listening and conversation history. */
 class PreferencesActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityPreferencesBinding
+    private var downloader: SpeechRecognizer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -47,5 +54,41 @@ class PreferencesActivity : AppCompatActivity() {
                 Snackbar.LENGTH_SHORT,
             ).show()
         }
+
+        binding.switchOffline.isChecked = prefs.preferOffline
+        binding.switchOffline.setOnCheckedChangeListener { _, checked -> prefs.preferOffline = checked }
+        // Android 13+ can download the offline speech model for the chosen language on request.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            SpeechRecognizer.isOnDeviceRecognitionAvailable(this)
+        ) {
+            binding.btnDownloadOffline.isVisible = true
+            binding.btnDownloadOffline.setOnClickListener { downloadOfflineModel(prefs.speechLanguage) }
+        }
+
+        binding.switchHistory.isChecked = prefs.saveHistory
+        binding.switchHistory.setOnCheckedChangeListener { _, checked -> prefs.saveHistory = checked }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private fun downloadOfflineModel(language: SpeechLanguage) {
+        val recognizer = downloader ?: SpeechRecognizer.createOnDeviceSpeechRecognizer(this).also { downloader = it }
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language.languageTag)
+        try {
+            recognizer.triggerModelDownload(intent)
+            Snackbar.make(
+                binding.root,
+                getString(R.string.settings_offline_download_started, getString(language.labelRes)),
+                Snackbar.LENGTH_LONG,
+            ).show()
+        } catch (_: RuntimeException) {
+            Snackbar.make(binding.root, R.string.settings_offline_download_failed, Snackbar.LENGTH_LONG).show()
+        }
+    }
+
+    override fun onDestroy() {
+        downloader?.destroy()
+        downloader = null
+        super.onDestroy()
     }
 }

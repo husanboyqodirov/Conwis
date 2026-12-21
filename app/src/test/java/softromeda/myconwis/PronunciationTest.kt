@@ -41,4 +41,19 @@ class PronunciationTest {
         assertEquals("word and IPA lists must have the same number of lines", words.size, ipa.size)
         assertTrue(Pronunciation.parse(words, ipa).size > 100)
     }
+
+    @Test
+    fun koreanWordListsLineUp() {
+        val raw = listOf("src/main/res/raw", "app/src/main/res/raw").map(::File).first { it.isDirectory }
+        val words = File(raw, "wordlist_ko.txt").readLines()
+        val romanized = File(raw, "romanization_ko.txt").readLines()
+        assertEquals("Korean word and romanization lists must have the same number of lines", words.size, romanized.size)
+        assertTrue(Pronunciation.parse(words, romanized).size >= 50)
+    }
+
+    @Test
+    fun koreanMatchIgnoresSpacingAndPunctuation() {
+        assertTrue(Pronunciation.matches("감사합니다", listOf("감사 합니다.")))
+        assertFalse(Pronunciation.matches("학교", listOf("학생")))
+    }
 }

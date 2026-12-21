@@ -72,10 +72,18 @@ take_set() {
   adb shell input text "Hello%sand%swelcome%sto%sMy%sConWis"
   adb shell input keyevent 111 # Escape hides the keyboard
   shot "speak$suffix"
+  tap content-desc "Show full screen"
+  shot "show$suffix"
+  adb shell input keyevent 4 # back
+  sleep 1
   tap text "Listen"
   shot "listen$suffix"
   tap text "Practice"
+  tap text "English"
   shot "practice$suffix"
+  tap text "Korean"
+  shot "practice-korean$suffix"
+  tap text "English"
   tap content-desc "Settings"
   shot "settings$suffix"
 }

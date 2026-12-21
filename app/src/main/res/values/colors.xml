@@ -15,4 +15,7 @@
     <color name="brand_on_tertiary_container">#FF240F33</color>
     <color name="result_correct">#FF1B7F3B</color>
     <color name="result_wrong">#FFBA1A1A</color>
+    <!-- Full-screen "show" view: black and white in both themes for the best contrast. -->
+    <color name="show_background">#FF000000</color>
+    <color name="show_text">#FFFFFFFF</color>
 </resources>

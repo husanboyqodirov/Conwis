@@ -13,7 +13,14 @@ class PracticeViewModel(app: Application, private val state: SavedStateHandle) :
 
     enum class Outcome { NONE, CORRECT, WRONG }
 
-    val words: List<PracticeWord> = loadWords(app)
+    private val prefs = AppPrefs(app)
+
+    /** Language of the exercise: English words with IPA, or Korean words with romanization. */
+    var language: SpeechLanguage = prefs.practiceLanguage
+        private set
+
+    var words: List<PracticeWord> = loadWords(app, language)
+        private set
 
     var index: Int
         get() = state[KEY_INDEX] ?: -1
@@ -44,6 +51,16 @@ class PracticeViewModel(app: Application, private val state: SavedStateHandle) :
 
     init {
         if (index !in words.indices && words.isNotEmpty()) nextWord()
+    }
+
+    /** Switches the exercise language and starts a fresh session. */
+    fun switchLanguage(newLanguage: SpeechLanguage) {
+        if (newLanguage == language) return
+        language = newLanguage
+        prefs.practiceLanguage = newLanguage
+        words = loadWords(getApplication(), newLanguage)
+        state[KEY_INDEX] = -1
+        reset()
     }
 
     fun nextWord() {
@@ -86,11 +103,15 @@ class PracticeViewModel(app: Application, private val state: SavedStateHandle) :
         const val KEY_OUTCOME = "outcome"
         const val KEY_HEARD = "heard"
 
-        fun loadWords(app: Application): List<PracticeWord> {
+        fun loadWords(app: Application, language: SpeechLanguage): List<PracticeWord> {
+            val (wordsRes, hintsRes) = when (language) {
+                SpeechLanguage.ENGLISH_US -> R.raw.wordlist to R.raw.pronunciation_list
+                SpeechLanguage.KOREAN -> R.raw.wordlist_ko to R.raw.romanization_ko
+            }
             val res = app.resources
-            val words = res.openRawResource(R.raw.wordlist).bufferedReader().use { it.readLines() }
-            val ipa = res.openRawResource(R.raw.pronunciation_list).bufferedReader().use { it.readLines() }
-            return Pronunciation.parse(words, ipa)
+            val words = res.openRawResource(wordsRes).bufferedReader().use { it.readLines() }
+            val hints = res.openRawResource(hintsRes).bufferedReader().use { it.readLines() }
+            return Pronunciation.parse(words, hints)
         }
     }
 }

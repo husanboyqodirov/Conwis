@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/action_results"
+        android:icon="@drawable/ic_results"
         android:title="@string/action_results"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 </menu>

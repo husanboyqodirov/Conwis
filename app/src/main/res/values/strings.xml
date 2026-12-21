@@ -28,9 +28,8 @@
     <string name="tts_init_failed">Text to speech isn\'t available on this device.</string>
 
     <!-- Speech to text -->
-    <string name="stt_intro">Tap the microphone and let the other person speak. Their words appear here.</string>
+    <string name="stt_intro">Tap Start listening and let the other person speak. Their words appear here while they talk.</string>
     <string name="stt_hint">Recognized speech appears here</string>
-    <string name="stt_listen">Tap to speak</string>
     <string name="stt_copy">Copy</string>
     <string name="stt_clear">Clear</string>
     <string name="stt_share">Share</string>
@@ -90,4 +89,42 @@
     <!-- About -->
     <string name="about_title" translatable="false">%1$s %2$s</string>
     <string name="about_text">An assistive app for people with hearing or speech difficulties.\n\nDeveloper: Husanboy Qodirov\n© 2021. All rights reserved.</string>
+
+    <!-- Added in 2.1 -->
+    <string name="action_history">History</string>
+    <string name="phrases_title">Quick phrases</string>
+    <string name="phrases_save">Save</string>
+    <string name="phrases_help">Tap a phrase to say it. Touch and hold to show it full screen or delete it.</string>
+    <string name="phrases_empty">Type a phrase first, then tap Save.</string>
+    <string name="phrases_saved">Phrase saved</string>
+    <string name="phrases_delete">Delete phrase</string>
+    <string name="show_full_screen">Show full screen</string>
+    <string name="show_flip">Turn around</string>
+    <string name="show_close">Close</string>
+    <string name="live_start">Start listening</string>
+    <string name="live_stop">Stop listening</string>
+    <string name="live_listening">Listening… Words appear as they are spoken.</string>
+    <string name="live_permission_denied">ConWis needs the microphone for live captions. You can still use the one-sentence mode.</string>
+    <string name="live_error_network">Listening stopped because there\'s no internet connection. Turn on Work offline in Settings to listen without it.</string>
+    <string name="live_error_language">This language isn\'t available for offline listening yet. Download it in Settings, or turn off Work offline.</string>
+    <string name="live_error_other">Listening stopped. Tap Start listening to try again.</string>
+    <string name="history_title">Conversation history</string>
+    <string name="history_empty">Nothing here yet. What you say and hear will be saved here, only on this phone.</string>
+    <string name="history_off">Conversation history is turned off. You can turn it on in Settings.</string>
+    <string name="history_me">You said</string>
+    <string name="history_them">They said</string>
+    <string name="history_meta" translatable="false">%1$s · %2$s</string>
+    <string name="history_share">Share</string>
+    <string name="history_clear">Delete all</string>
+    <string name="history_clear_title">Delete the whole history?</string>
+    <string name="history_clear_message">Everything you said and heard will be removed from this phone. This can\'t be undone.</string>
+    <string name="settings_offline">Work offline</string>
+    <string name="settings_offline_help">Listen without the internet when your phone supports it. Recognition may be a little less accurate.</string>
+    <string name="settings_offline_download">Download offline speech</string>
+    <string name="settings_offline_download_started">Downloading offline speech for %1$s. Your phone will show its progress.</string>
+    <string name="settings_offline_download_failed">Couldn\'t start the download on this phone.</string>
+    <string name="settings_history">Save conversation history</string>
+    <string name="settings_history_help">Keeps what you say and hear on this phone only. It is never uploaded or backed up.</string>
+    <string name="practice_lang_english">English</string>
+    <string name="practice_lang_korean">Korean</string>
 </resources>

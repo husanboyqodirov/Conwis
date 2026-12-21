@@ -11,8 +11,8 @@ android {
         applicationId = "softromeda.myconwis"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "2.1"
     }
 
     buildTypes {
@@ -52,6 +52,8 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.database)
     implementation(libs.glide)
+    implementation(libs.androidx.recyclerview)
 
     testImplementation(libs.junit)
+    testImplementation(libs.org.json)
 }
