@@ -3,7 +3,7 @@ agp = "9.5.3"
 googleServices = "4.6.0"
 # Kotlin compiler used by AGP's built-in Kotlin support (AGP bundles an older one).
 kotlin = "2.4.21"
-activity = "1.13.0"
+activity = "1.13.1"
 appcompat = "1.8.0"
 coreKtx = "1.20.0"
 fragment = "1.9.2"
@@ -14,7 +14,7 @@ glide = "5.0.10"
 recyclerview = "1.4.0"
 junit = "4.13.2"
 # Real org.json for unit tests (Android's copy is only stubs on the JVM).
-orgJson = "20240303"
+orgJson = "20261213"
 
 [libraries]
 androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activity" }

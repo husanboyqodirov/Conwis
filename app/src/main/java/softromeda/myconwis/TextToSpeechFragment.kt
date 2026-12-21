@@ -7,6 +7,7 @@ import android.speech.tts.TextToSpeech
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.widget.TooltipCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -41,6 +42,7 @@ class TextToSpeechFragment : Fragment() {
         binding.btnSpeak.setOnClickListener { speak() }
         binding.btnStop.setOnClickListener { speaker?.stop() }
         binding.btnShow.setOnClickListener { showFullScreen() }
+        TooltipCompat.setTooltipText(binding.btnShow, getString(R.string.show_full_screen))
         binding.btnAddPhrase.setOnClickListener { savePhrase() }
 
         phraseStore = QuickPhraseStore(requireContext())

@@ -103,7 +103,6 @@
                 android:insetLeft="0dp"
                 android:insetRight="0dp"
                 android:padding="0dp"
-                android:tooltipText="@string/show_full_screen"
                 app:icon="@drawable/ic_fullscreen"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp" />

@@ -1,5 +1,6 @@
 package softromeda.myconwis
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -106,6 +107,7 @@ class LiveCaptioner(context: Context, private val listener: Listener) : Recognit
         listenAgain(RESTART_DELAY_MS)
     }
 
+    @SuppressLint("InlinedApi") // the newer error codes are plain numbers; older Android never sends them
     override fun onError(error: Int) {
         if (!isActive) return
         listener.onPartial("")
@@ -126,8 +128,8 @@ class LiveCaptioner(context: Context, private val listener: Listener) : Recognit
             }
             SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> stopBecause(Problem.NO_PERMISSION)
             SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT,
-            SpeechRecognizer.ERROR_SERVER, ERROR_SERVER_DISCONNECTED -> stopBecause(Problem.NETWORK)
-            ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE -> stopBecause(Problem.LANGUAGE_UNAVAILABLE)
+            SpeechRecognizer.ERROR_SERVER, SpeechRecognizer.ERROR_SERVER_DISCONNECTED -> stopBecause(Problem.NETWORK)
+            SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> stopBecause(Problem.LANGUAGE_UNAVAILABLE)
             else -> stopBecause(Problem.OTHER)
         }
     }
@@ -143,10 +145,5 @@ class LiveCaptioner(context: Context, private val listener: Listener) : Recognit
         const val RESTART_DELAY_MS = 150L
         const val BUSY_DELAY_MS = 600L
         const val MAX_QUICK_FAILURES = 5
-
-        // Added in Android 12; the values are fixed, so older devices simply never send them.
-        const val ERROR_SERVER_DISCONNECTED = 11
-        const val ERROR_LANGUAGE_NOT_SUPPORTED = 12
-        const val ERROR_LANGUAGE_UNAVAILABLE = 13
     }
 }
