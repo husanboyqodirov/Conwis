@@ -2,7 +2,7 @@
 agp = "9.5.3"
 googleServices = "4.6.0"
 # Kotlin compiler used by AGP's built-in Kotlin support (AGP bundles an older one).
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 activity = "1.13.1"
 appcompat = "1.8.0"
 coreKtx = "1.20.0"
