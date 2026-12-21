@@ -25,7 +25,7 @@ jobs:
           java-version: 21
 
       # Also checks that gradle-wrapper.jar is an official Gradle release.
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
 
       # The real google-services.json is never committed. Builds use the
       # GOOGLE_SERVICES_JSON secret when it exists, or a placeholder that is
